@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bible Verse App</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; background: #f9f9f9; }
+    input, button { padding: 10px; margin: 5px; }
+    #result { margin-top: 20px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h2>Get a Bible Verse</h2>
+  <input type="text" id="book" placeholder="Book (e.g. John)" />
+  <input type="number" id="chapter" placeholder="Chapter (e.g. 3)" />
+  <input type="number" id="verse" placeholder="Verse (e.g. 16)" />
+  <button onclick="getVerse()">Fetch Verse</button>
+
+  <div id="result"></div>
+
+  <script>
+    async function getVerse() {
+      const book = document.getElementById('book').value;
+      const chapter = document.getElementById('chapter').value;
+      const verse = document.getElementById('verse').value;
+
+      const response = await fetch(`/api/verse/${book}/${chapter}/${verse}`);
+      const data = await response.json();
+
+      const resultDiv = document.getElementById('result');
+      if (data.text) {
+        resultDiv.innerHTML = `<strong>${data.reference}</strong>: ${data.text}`;
+      } else {
+        resultDiv.innerHTML = 'Verse not found or error occurred.';
+      }
+    }
+  </script>
+</body>
+</html>
